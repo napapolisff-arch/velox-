@@ -1,0 +1,39 @@
+databases:
+  - name: lesty-db
+    databaseName: lesty
+    user: lesty
+    plan: free
+
+services:
+  - type: web
+    name: lesty-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lesty-db
+          property: connectionString
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: DISCORD_SETNICK_SECRET
+        sync: false
+      - key: NICK_COOLDOWN_HOURS
+        value: "0"
+      - key: FREE_SHOP
+        value: "true"
+      - key: COLORED_NICK_DISCORD_IDS
+        sync: false
+      - key: COLORED_NICK_USER_IDS
+        sync: false
+      - key: COLORED_NICK_ROLE_IDS
+        sync: false
+      - key: COLORED_NICK_ALLOW_ALL
+        value: "false"
